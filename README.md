@@ -12,7 +12,7 @@ archives, or local game installations.
 | Banner Kings Redux - Diplomacy Compatibility | 2.1.0 | [Download ZIP](https://github.com/Sallvainian/Bannerlord-Community-Mod-Fixes/releases/download/bk-diplomacy-v2.1.0/Banner-Kings-Redux-Diplomacy-Compatibility-v2.1.0.zip) |
 | Better Troop HUD - Bannerlord 1.4.7 Compatibility Port | 1.1.0 | [Download ZIP](https://github.com/Sallvainian/Bannerlord-Community-Mod-Fixes/releases/download/better-troop-hud-v1.1.0/Better-Troop-HUD-1.4.7-v1.1.0.zip) |
 | Relentless Smith - Banner Kings Redux Compatibility | 1.0.3 | [Download ZIP](https://github.com/Sallvainian/Bannerlord-Community-Mod-Fixes/releases/download/relentless-smith-bk-redux-v1.0.3/Relentless-Smith-BK-Redux-Compatibility-v1.0.3.zip) |
-| Captivity Events (Updated 1.4.7) | 1.0.2 | [Download ZIP](https://github.com/Sallvainian/Bannerlord-Community-Mod-Fixes/releases/download/captivity-events-1.4.7-v1.0.2/Captivity-Events-Updated-1.4.7-v1.0.2.zip) |
+| Captivity Events (Updated 1.4.7) | 1.0.3 | [Download ZIP](https://github.com/Sallvainian/Bannerlord-Community-Mod-Fixes/releases/download/captivity-events-1.4.7-v1.0.3/Captivity-Events-Updated-1.4.7-v1.0.3.zip) |
 
 ### Requirements and original mods
 
@@ -35,7 +35,7 @@ additional requirements they declare.
 | [Banner Kings Redux - Diplomacy Compatibility](mods/banner-kings-redux-diplomacy-compatibility/) | 2.1.0 | Bannerlord 1.4.7; Banner Kings Redux 1.9.33.5; Diplomacy Fork 1.4.1.0; Harmony 2.4.2 | Source plus runtime smoke test |
 | [Better Troop HUD - Bannerlord 1.4.7 Compatibility Port](mods/better-troop-hud-1.4.7/) | 1.1.0 | Bannerlord 1.4.7; upstream BetterTroopHUD 1.0.1 baseline | Port source plus source UI assets; generated game resources omitted |
 | [Relentless Smith - Banner Kings Redux Compatibility](mods/relentless-smith-bk-redux-compatibility/) | 1.0.3 | Bannerlord 1.4.7; Banner Kings Redux 1.9.33.5; Relentless Smith Concise 1.0.4 | Independent compatibility module plus proxy verifier |
-| [Captivity Events (Updated 1.4.7)](mods/captivity-events-1.4.7-compatibility-addon/) | 1.0.2 | Bannerlord 1.4.7; internal module version 1.4.7.2; Captivity Events 1.4.5.1400 | One consolidated `zCaptivityEvents` release; independent safety-layer source preserved here |
+| [Captivity Events (Updated 1.4.7)](mods/captivity-events-1.4.7-compatibility-addon/) | 1.0.3 | Bannerlord 1.4.7; internal module version 1.4.7.2; Captivity Events 1.4.5.1400 | One consolidated `zCaptivityEvents` release; independent safety-layer source preserved here |
 
 These targets describe the preserved source snapshots. They are not a promise
 of compatibility with later game or dependency releases.
@@ -104,7 +104,7 @@ Release tags and ZIP names must follow these pairs:
 | `bk-diplomacy-v2.1.0` | `Banner-Kings-Redux-Diplomacy-Compatibility-v2.1.0.zip` |
 | `better-troop-hud-v1.1.0` | `Better-Troop-HUD-1.4.7-v1.1.0.zip` |
 | `relentless-smith-bk-redux-v1.0.3` | `Relentless-Smith-BK-Redux-Compatibility-v1.0.3.zip` |
-| `captivity-events-1.4.7-v1.0.2` | `Captivity-Events-Updated-1.4.7-v1.0.2.zip` |
+| `captivity-events-1.4.7-v1.0.3` | `Captivity-Events-Updated-1.4.7-v1.0.3.zip` |
 
 Configure the repository Actions secret `NEXUSMODS_API_KEY` and these Actions
 variables before running the workflow:
