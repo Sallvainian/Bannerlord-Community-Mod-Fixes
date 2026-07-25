@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
@@ -22,6 +23,18 @@ namespace CaptivityEvents_147Fix
             "CaptivityEvents.Patches.CEPatchMissionGauntletCategoryLoadManager";
         private const string MissionCategoryLoadManagerType =
             "TaleWorlds.MountAndBlade.GauntletUI.Mission.MissionGauntletCategoryLoadManager";
+        private const string CaptivityEventsSharedCallBackHelperType =
+            "CaptivityEvents.Events.SharedCallBackHelper";
+        private const string CaptivityEventsTexturePatchType =
+            "CaptivityEvents.Patches.CEPatchEngineTexture";
+        private const string EngineTextureType = "TaleWorlds.Engine.GauntletUI.EngineTexture";
+        private const string EngineTextureReleaseMethod = "TaleWorlds.TwoDimension.ITexture.Release";
+
+        // Captivity Events stamps this prefix onto a live CharacterObject.StringId to mark an
+        // active custom dialogue scene, then blanks the StringId when the scene closes. The
+        // original identity is never restored. See SharedCallBackHelper.ConsequenceCustomScene
+        // (stamp) and CEPrisonerDialogue.ConversationCECustomScenesOnConsequence (blank).
+        private const string CaptivityEventsSceneStringIdPrefix = "CECustomStringId_";
         private const string ObservedCharacterId = "1073743824";
 
         private static readonly object WarningLock = new object();
@@ -29,13 +42,21 @@ namespace CaptivityEvents_147Fix
         private static readonly HashSet<string> ReportedCharacterProblems =
             new HashSet<string>(StringComparer.Ordinal);
 
+        // Weak keys: a recorded identity must never keep an unregistered object alive.
+        private static readonly ConditionalWeakTable<MBObjectBase, string> StampedObjectIdentities =
+            new ConditionalWeakTable<MBObjectBase, string>();
+
         private static MethodInfo _captivityEventsInstanceGetter;
         private static MethodInfo _captivityEventsReloadImagesMethod;
         private static Mission _lastMissionWithLoadedImageCategories;
+        private static PropertyInfo _engineTextureProperty;
+        private static volatile bool _hasStampedIdentities;
 
         private Harmony _harmony;
         private bool _characterSafetyInstalled;
         private bool _missionImageSafetyInstalled;
+        private bool _objectIdentitySafetyInstalled;
+        private bool _textureReleaseSafetyInstalled;
 
         protected override void OnSubModuleLoad()
         {
@@ -48,6 +69,8 @@ namespace CaptivityEvents_147Fix
             base.OnBeforeInitialModuleScreenSetAsRoot();
             EnsureCharacterSafetyPatches("initial module screen");
             InstallMissionImageSafetyPatch();
+            InstallObjectIdentitySafetyPatch();
+            InstallTextureReleaseSafetyPatch();
         }
 
         public override void OnGameInitializationFinished(Game game)
@@ -309,6 +332,226 @@ namespace CaptivityEvents_147Fix
                 Log("ERROR: mission-image patch transaction failed; attempted to restore " +
                     "Captivity Events original. " + ex.GetType().Name + ": " + ex.Message);
             }
+        }
+
+        private void InstallObjectIdentitySafetyPatch()
+        {
+            if (_objectIdentitySafetyInstalled)
+            {
+                return;
+            }
+
+            // MBObjectBase.StringId is set for every XML-defined object during load. Only take
+            // that cost when the Captivity Events code that corrupts it is actually present.
+            if (AccessTools.TypeByName(CaptivityEventsSharedCallBackHelperType) == null)
+            {
+                Log("WARNING: Captivity Events SharedCallBackHelper was not found; the " +
+                    "object-identity guard was not installed.");
+                return;
+            }
+
+            MethodInfo target = AccessTools.PropertySetter(typeof(MBObjectBase), "StringId");
+            MethodInfo guard = AccessTools.Method(
+                typeof(SubModule), nameof(PreserveStampedObjectIdentityPrefix));
+
+            ParameterInfo[] parameters = target?.GetParameters();
+            bool contractMatches = target != null &&
+                                   !target.IsStatic &&
+                                   target.ReturnType == typeof(void) &&
+                                   parameters.Length == 1 &&
+                                   parameters[0].ParameterType == typeof(string) &&
+                                   guard != null;
+
+            if (!contractMatches)
+            {
+                Log("WARNING: the MBObjectBase.StringId setter contract did not match; the " +
+                    "object-identity guard was not installed.");
+                return;
+            }
+
+            try
+            {
+                _harmony.Patch(
+                    target,
+                    prefix: new HarmonyMethod(guard)
+                    {
+                        priority = Priority.First
+                    });
+                _objectIdentitySafetyInstalled = true;
+                Log("Installed object-identity guard: a Captivity Events dialogue scene stamp " +
+                    "no longer erases a registered object's StringId.");
+            }
+            catch (Exception ex)
+            {
+                Log("ERROR: failed to install the object-identity guard; Captivity Events' " +
+                    "original behavior is unchanged. " + ex.GetType().Name + ": " + ex.Message);
+            }
+        }
+
+        private void InstallTextureReleaseSafetyPatch()
+        {
+            if (_textureReleaseSafetyInstalled)
+            {
+                return;
+            }
+
+            Type cePatchType = AccessTools.TypeByName(CaptivityEventsTexturePatchType);
+            Type engineTextureType = AccessTools.TypeByName(EngineTextureType);
+
+            MethodInfo target = engineTextureType == null
+                ? null
+                : AccessTools.Method(engineTextureType, EngineTextureReleaseMethod, Type.EmptyTypes);
+            MethodInfo cePrefix = cePatchType == null
+                ? null
+                : AccessTools.Method(cePatchType, "ITextureReleasePrefix");
+            MethodInfo safePrefix = AccessTools.Method(
+                typeof(SubModule), nameof(SafeEngineTextureReleasePrefix));
+            PropertyInfo textureProperty = engineTextureType?.GetProperty(
+                "Texture",
+                BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly);
+
+            bool contractMatches = target != null && target.ReturnType == typeof(void) &&
+                                   cePrefix != null && cePrefix.ReturnType == typeof(bool) &&
+                                   safePrefix != null &&
+                                   textureProperty != null &&
+                                   textureProperty.GetGetMethod(nonPublic: true) != null &&
+                                   HasExactCaptivityEventsPrefix(target, cePrefix);
+
+            if (!contractMatches)
+            {
+                Log("WARNING: the Captivity Events EngineTexture.Release patch contract did not " +
+                    "match; its original behavior was left unchanged.");
+                return;
+            }
+
+            try
+            {
+                _engineTextureProperty = textureProperty;
+                _harmony.Unpatch(target, cePrefix);
+                _harmony.Patch(
+                    target,
+                    prefix: new HarmonyMethod(safePrefix)
+                    {
+                        priority = Priority.First
+                    });
+                _textureReleaseSafetyInstalled = true;
+                Log("Replaced the inert Captivity Events texture-release guard with one that " +
+                    "reads the public EngineTexture.Texture property.");
+            }
+            catch (Exception ex)
+            {
+                try
+                {
+                    _harmony.Unpatch(target, safePrefix);
+                    new Harmony(CaptivityEventsHarmonyId).Patch(
+                        target,
+                        prefix: new HarmonyMethod(cePrefix));
+                }
+                catch
+                {
+                    // Preserve the original exception while making a best effort to restore CE.
+                }
+
+                _engineTextureProperty = null;
+                Log("ERROR: texture-release patch transaction failed; attempted to restore " +
+                    "Captivity Events' original. " + ex.GetType().Name + ": " + ex.Message);
+            }
+        }
+
+        // Captivity Events overwrites a live CharacterObject's StringId with a scene marker and
+        // then assigns "" when the scene closes, permanently destroying that object's identity.
+        // MBObjectManager still keys its registration dictionary on the original value, so the
+        // object and the manager disagree from that point on, including across a save.
+        [HarmonyPriority(Priority.First)]
+        private static void PreserveStampedObjectIdentityPrefix(
+            MBObjectBase __instance,
+            ref string value)
+        {
+            if (__instance == null)
+            {
+                return;
+            }
+
+            try
+            {
+                if (value != null && value.StartsWith(
+                        CaptivityEventsSceneStringIdPrefix,
+                        StringComparison.Ordinal))
+                {
+                    string current = __instance.StringId;
+                    if (!string.IsNullOrEmpty(current) &&
+                        !current.StartsWith(
+                            CaptivityEventsSceneStringIdPrefix,
+                            StringComparison.Ordinal))
+                    {
+                        StampedObjectIdentities.Remove(__instance);
+                        StampedObjectIdentities.Add(__instance, current);
+                        _hasStampedIdentities = true;
+                    }
+
+                    return;
+                }
+
+                // Fast path: before any scene stamp exists there is nothing to restore, and this
+                // setter runs once per object during XML load.
+                if (!_hasStampedIdentities)
+                {
+                    return;
+                }
+
+                if (!string.IsNullOrEmpty(value))
+                {
+                    // A deliberate rename to a real id supersedes any recorded identity.
+                    StampedObjectIdentities.Remove(__instance);
+                    return;
+                }
+
+                if (StampedObjectIdentities.TryGetValue(__instance, out string original))
+                {
+                    StampedObjectIdentities.Remove(__instance);
+                    value = original;
+                    Log("Restored StringId '" + original + "' on a Captivity Events dialogue " +
+                        "character instead of blanking it.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Log("WARNING: the object-identity guard failed safely: " +
+                    ex.GetType().Name + ": " + ex.Message);
+            }
+        }
+
+        // EngineTexture.ITexture.Release() calls Texture.ReleaseImmediately() and then nulls
+        // Texture, so a second release throws. Captivity Events tried to guard this but looked
+        // for a non-public *field* named "Texture" when it is a public auto-property, so its
+        // guard resolved to null and never ran.
+        [HarmonyPriority(Priority.First)]
+        private static bool SafeEngineTextureReleasePrefix(object __instance)
+        {
+            PropertyInfo property = _engineTextureProperty;
+            if (property == null || __instance == null)
+            {
+                return true;
+            }
+
+            try
+            {
+                return property.GetValue(__instance) != null;
+            }
+            catch (Exception ex)
+            {
+                Log("WARNING: the texture-release guard failed safely: " +
+                    ex.GetType().Name + ": " + ex.Message);
+                return true;
+            }
+        }
+
+        private static bool HasExactCaptivityEventsPrefix(MethodInfo target, MethodInfo patch)
+        {
+            Patches patchInfo = Harmony.GetPatchInfo(target);
+            return patchInfo?.Prefixes.Any(entry =>
+                string.Equals(entry.owner, CaptivityEventsHarmonyId, StringComparison.Ordinal) &&
+                entry.PatchMethod == patch) == true;
         }
 
         private static MethodInfo ResolveDeclaredGetter(
