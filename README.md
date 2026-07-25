@@ -1,9 +1,13 @@
 # Bannerlord Community Mod Fixes
 
-Source-only compatibility work for Mount & Blade II: Bannerlord mods that need
-small, auditable repairs on current game builds. This repository intentionally
-does not track compiled mod DLLs, game assemblies, dependency DLLs, release
-archives, or local game installations.
+Compatibility work for Mount & Blade II: Bannerlord mods that need small,
+auditable repairs on current game builds.
+
+Each project keeps its source under `Source/` and the exact content of its
+published release under `Module/`. The `Module/` tree is what the release
+workflow packages, so it includes compiled module DLLs and generated game
+resources. Everything else stays out: TaleWorlds game assemblies, local build
+output, release archives, and game installations are not tracked.
 
 ## Mod List
 
@@ -58,7 +62,15 @@ dotnet build .\mods\banner-kings-redux-diplomacy-compatibility\Source\BK_Diploma
 ```
 
 Each project targets .NET Framework and resolves TaleWorlds and Harmony
-assemblies from that external installation. Build output is ignored by Git.
+assemblies from that external installation. Build output under `Build/` and
+`bin/` is ignored by Git.
+
+Because those assemblies only exist on a machine with the game installed, CI
+cannot compile the modules. A release therefore ships the DLL committed under
+the project's `Module/bin/Win64_Shipping_Client/`, and part of preparing a
+release is copying a fresh build there and committing it. The release workflow
+refuses to publish when that DLL's assembly version does not match the release
+version, so a forgotten rebuild fails the run instead of shipping stale code.
 
 Better Troop HUD's upstream build target can copy a normal build directly into
 the configured game's `Modules` directory. For compile-only validation, pass
@@ -76,20 +88,15 @@ directory.
 ### Nexus Mods publishing
 
 Installable GitHub Release ZIPs are prepared by
-`.github/workflows/publish-github-release.yml`. The workflow runs on the
-`bannerlord` self-hosted Windows runner because the verified distribution
-artifacts depend on the local Bannerlord modding workspace and generated game
-assets that are not stored in this repository. It can be triggered manually or
-by pushing one of the release tags listed below.
+`.github/workflows/publish-github-release.yml`, which runs on `ubuntu-latest`
+and needs no self-hosted infrastructure. It can be triggered manually or by
+pushing one of the release tags listed below.
 
-Set the repository Actions variable `BANNERLORD_MODDING_ROOT` to the root of the
-local modding workspace. On the maintained Windows runner this is:
-
-`C:\Users\frank\Projects\Game-Modding\Bannerlord`
-
-The workflow validates that each ZIP has exactly one expected Bannerlord module
-root, its `SubModule.xml`, and its required runtime DLLs before creating or
-updating the GitHub Release.
+`scripts/Prepare-GitHubReleaseAsset.ps1` builds the ZIP from the requested
+project's tracked `Module/` directory, then reopens the result and validates
+that it has exactly one expected Bannerlord module root, its `SubModule.xml`,
+and its required runtime DLLs. It also compares the module DLL's assembly
+version against the requested release version and fails when they differ.
 
 The repository uses Nexus Mods' official
 [`Nexus-Mods/upload-action`](https://github.com/Nexus-Mods/upload-action) to

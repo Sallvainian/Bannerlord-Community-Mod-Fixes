@@ -39,7 +39,7 @@ concurrency:
 jobs:
   publish:
     name: Validate ZIP and publish release
-    runs-on: [self-hosted, Windows, X64, bannerlord]
+    runs-on: ubuntu-latest
 
     steps:
       - name: Check out repository
@@ -86,8 +86,6 @@ jobs:
       - name: Prepare and validate installable ZIP
         id: asset
         shell: pwsh
-        env:
-          BANNERLORD_MODDING_ROOT: ${{ vars.BANNERLORD_MODDING_ROOT }}
         run: |
           ./scripts/Prepare-GitHubReleaseAsset.ps1 `
             -Target '${{ steps.request.outputs.target }}' `

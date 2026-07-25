@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" noNamespaceSchemaLocation="http://www.w3.org/2001/XMLSchema" type="string">
+  <tags>
+    <tag language="English" />
+  </tags>
+  <strings>
+    <string id="DefaultCaptorRequiredEventsMale1" text="{CAPTIVE_NAME} kneels bound before you, wondering what fate you have in store. She looks up at you with a mixture of fear and curiosity in her eyes." />
+    <string id="DefaultCaptorRequiredEventsMale2" text="Clothe her in rags." />
+    <string id="DefaultCaptorRequiredEventsMale3" text="Change what she's wearing." />
+    <string id="DefaultCaptorRequiredEventsMale4" text="Seduce her." />
+    <string id="DefaultCaptorRequiredEventsMale5" text="Leave her alone." />
+    <string id="DefaultCaptorRequiredEventsMale6" text="You order {CAPTIVE_NAME} to strip before you. She reluctantly complies, standing naked before you as you briefly take in the sight of her form before handing her a collection of ill-fitting rags with which to clothe herself." />
+    <string id="DefaultCaptorRequiredEventsMale7" text="What else do you have in store?" />
+    <string id="DefaultCaptorRequiredEventsMale8" text="You order {CAPTIVE_NAME} to strip before you. She reluctantly complies, standing naked before you as you briefly take in the sight of her form." />
+    <string id="DefaultCaptorRequiredEventsMale9" text="Hand her a collection of ill-fitting rags to protect what remains of her modesty." />
+    <string id="DefaultCaptorRequiredEventsMale10" text="Secure an iron collar around her neck, she will remain to serve as your slave." />
+    <string id="DefaultCaptorRequiredEventsMale11" text="Give her nothing." />
+    <string id="DefaultCaptorRequiredEventsMale12" text="Return her garments." />
+    <string id="DefaultCaptorRequiredEventsMale13" text="You look {CAPTIVE_NAME} over, considering your options. She seems tense, uncertain what you intend to do with her. A softer approach might yield better results if you want her willing cooperation." />
+    <string id="DefaultCaptorRequiredEventsMale14" text="See if she's receptive to your advances." />
+    <string id="DefaultCaptorRequiredEventsMale15" text="Perhaps your men deserve a reward." />
+    <string id="DefaultCaptorRequiredEventsMale16" text="Leave her alone. For now." />
+    <string id="DefaultCaptorRequiredEventsMale17" text="{CAPTIVE_NAME} frantically pleads for mercy as you announce her fate. Your troops cheer enthusiastically, dragging her to an empty storage tent as she struggles frantically to escape. They push her onto a mattress and she realizes her fate is sealed." />
+    <string id="DefaultCaptorRequiredEventsMale18" text="A good way to raise morale." />
+    <string id="DefaultCaptorRequiredEventsMale19" text="{CAPTIVE_NAME}'s ordeal goes on for hours, and by the time it's over she has lost all will to resist. She lies spent and exhausted on the mattress, her body twitching with aftershocks as the assault continues in her dreams." />
+    <string id="DefaultCaptorRequiredEventsMale20" text="You decide to try a gentler approach with {CAPTIVE_NAME}. Leading her to your bed, you remove her clothing and she shivers at your touch. You kiss her gently, exploring her body with your hands as she slowly begins to relax under your tender caress." />
+    <string id="DefaultCaptorRequiredEventsMale21" text="Sate your lust." />
+    <string id="DefaultCaptorRequiredEventsMale22" text="You spend the night entwined with {CAPTIVE_NAME}, exploring each other's bodies with growing passion. By the time dawn breaks, you are both left breathless and satisfied. She looks at you with a complicated expression - still a captive, but perhaps not entirely unhappy with how the night turned out." />
+    <string id="DefaultCaptorRequiredEventsMale23" text="She'll certainly remember you." />
+    <string id="DefaultCaptorRequiredEventsMale24" text="{CAPTIVE_NAME} kneels bound before you, wondering what fate you have in store. He looks up at you with a mixture of fear and curiosity in his eyes." />
+    <string id="DefaultCaptorRequiredEventsMale25" text="Clothe him in rags." />
+    <string id="DefaultCaptorRequiredEventsMale26" text="Leave him alone." />
+    <string id="DefaultCaptorRequiredEventsMale27" text="You order {CAPTIVE_NAME} to strip before you. He reluctantly complies, standing naked before you before you hand him a collection of ill-fitting rags with which to clothe himself." />
+    <string id="DefaultCaptorRequiredEventsMale28" text="What else do you have in store?" />
+  </strings>
+</base>

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CEEvents xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="CEEventsModal.xsd">
+	<!-- REQUIRED EVENTS CALLED FROM CODE -->
+	<!-- Female Menu Dialogue -->
+	<CEEvent>
+		<Name>CE_captor_female_sexual_menu</Name>
+		<Text>{=DefaultCaptorRequiredEventsFemale1}{CAPTIVE_NAME} kneels bound before you, wondering what fate you have in store. She looks up at you with a mixture of fear and curiosity in her eyes.</Text>
+		<BackgroundName>default_female</BackgroundName>
+		<MultipleRestrictedListOfFlags>
+			<RestrictedListOfFlags>Captor</RestrictedListOfFlags>
+			<RestrictedListOfFlags>Overwritable</RestrictedListOfFlags>
+			<RestrictedListOfFlags>CanOnlyBeTriggeredByOtherEvent</RestrictedListOfFlags>
+			<RestrictedListOfFlags>HeroGenderIsFemale</RestrictedListOfFlags>
+			<RestrictedListOfFlags>CaptorGenderIsFemale</RestrictedListOfFlags>
+		</MultipleRestrictedListOfFlags>
+		<Options>
+			<Option>
+				<Order>0</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale2}Clothe her in rags.</OptionText>
+				<TriggerEventName>CE_captor_female_sexual_strip</TriggerEventName>
+			</Option>
+			<Option>
+				<Order>1</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale3}Change what she's wearing.</OptionText>
+				<TriggerEventName>CE_captor_female_sexual_strip_two</TriggerEventName>
+			</Option>
+			<Option>
+				<Order>2</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale4}Seduce her.</OptionText>
+				<TriggerEventName>CE_captor_female_sexual_menu_three</TriggerEventName>
+			</Option>
+			<Option>
+				<Order>3</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale5}Leave her alone.</OptionText>
+			</Option>
+		</Options>
+
+		<ReqCustomCode>true</ReqCustomCode>
+		<SexualContent>true</SexualContent>
+		<EscapeChance>10</EscapeChance>
+		<WeightedChanceOfOccurring>20</WeightedChanceOfOccurring>
+		<ReqHeroMinAge>18</ReqHeroMinAge>
+	</CEEvent>
+	<CEEvent>
+		<Name>CE_captor_female_sexual_strip</Name>
+		<Text>{=DefaultCaptorRequiredEventsFemale6}You order {CAPTIVE_NAME} to strip before you. She reluctantly complies, standing naked before you as you briefly take in the sight of her form. You hand her a collection of ill-fitting rags to protect what remains of her modesty.</Text>
+		<BackgroundName>default_female</BackgroundName>
+		<MultipleRestrictedListOfFlags>
+			<RestrictedListOfFlags>Captor</RestrictedListOfFlags>
+			<RestrictedListOfFlags>Overwritable</RestrictedListOfFlags>
+			<RestrictedListOfFlags>CanOnlyBeTriggeredByOtherEvent</RestrictedListOfFlags>
+		</MultipleRestrictedListOfFlags>
+		<Options>
+			<Option>
+				<Order>0</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Strip</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>ChangeRelation</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale7}What else do you have in store?</OptionText>
+				<RelationTotal>-5</RelationTotal>
+				<TriggerEventName>CE_captor_female_sexual_menu</TriggerEventName>
+			</Option>
+		</Options>
+
+		<ReqCustomCode>true</ReqCustomCode>
+		<SexualContent>true</SexualContent>
+		<EscapeChance>10</EscapeChance>
+		<WeightedChanceOfOccurring>20</WeightedChanceOfOccurring>
+		<ReqHeroMinAge>18</ReqHeroMinAge>
+	</CEEvent>
+	<CEEvent>
+		<Name>CE_captor_female_sexual_strip_two</Name>
+		<Text>{=DefaultCaptorRequiredEventsFemale8}You order {CAPTIVE_NAME} to strip before you. She reluctantly complies, standing naked before you as you briefly take in the sight of her form.</Text>
+		<BackgroundName>default_female</BackgroundName>
+		<MultipleRestrictedListOfFlags>
+			<RestrictedListOfFlags>Captor</RestrictedListOfFlags>
+			<RestrictedListOfFlags>Overwritable</RestrictedListOfFlags>
+			<RestrictedListOfFlags>CanOnlyBeTriggeredByOtherEvent</RestrictedListOfFlags>
+		</MultipleRestrictedListOfFlags>
+		<Options>
+			<Option>
+				<Order>0</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Strip</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>ChangeRelation</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale9}Hand her a collection of ill-fitting rags to protect what remains of her modesty.</OptionText>
+				<RelationTotal>-5</RelationTotal>
+				<TriggerEventName>CE_captor_female_sexual_menu</TriggerEventName>
+			</Option>
+			<Option>
+				<Order>1</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Strip</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>ChangeRelation</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<SkillsToLevel>
+					<Skill Id="IsSlave" ByLevel="1" Ref="Hero" Color="Cyan" />
+				</SkillsToLevel>
+				<StripSettings>
+					<Clothing>Slave</Clothing>
+				</StripSettings>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale10}Secure an iron collar around her neck, she will remain to serve as your slave.</OptionText>
+				<RelationTotal>-15</RelationTotal>
+				<TriggerEventName>CE_captor_female_sexual_menu</TriggerEventName>
+			</Option>
+			<Option>
+				<Order>2</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Strip</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>ChangeRelation</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<StripSettings>
+					<Clothing>Nude</Clothing>
+				</StripSettings>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale11}Give her nothing.</OptionText>
+				<RelationTotal>-10</RelationTotal>
+				<TriggerEventName>CE_captor_female_sexual_menu</TriggerEventName>
+			</Option>
+			<Option>
+				<Order>3</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>ChangeRelation</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<RelationTotal>-2</RelationTotal>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale12}Return her garments.</OptionText>
+				<TriggerEventName>CE_captor_female_sexual_menu</TriggerEventName>
+			</Option>
+		</Options>
+
+		<ReqCustomCode>true</ReqCustomCode>
+		<SexualContent>true</SexualContent>
+		<EscapeChance>10</EscapeChance>
+		<WeightedChanceOfOccurring>20</WeightedChanceOfOccurring>
+		<ReqHeroMinAge>18</ReqHeroMinAge>
+	</CEEvent>
+	<CEEvent>
+		<Name>CE_captor_female_sexual_menu_three</Name>
+		<Text>{=DefaultCaptorRequiredEventsFemale13}You look {CAPTIVE_NAME} over, considering your options. She seems tense, uncertain what you intend to do with her. A softer approach might yield better results if you want her willing cooperation.</Text>
+		<BackgroundName>default_female</BackgroundName>
+		<MultipleRestrictedListOfFlags>
+			<RestrictedListOfFlags>Captor</RestrictedListOfFlags>
+			<RestrictedListOfFlags>Overwritable</RestrictedListOfFlags>
+			<RestrictedListOfFlags>CanOnlyBeTriggeredByOtherEvent</RestrictedListOfFlags>
+		</MultipleRestrictedListOfFlags>
+		<Options>
+			<Option>
+				<Order>0</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale14}See if she's receptive to your advances.</OptionText>
+				<TriggerEventName>CE_captor_female_sexual_menu_three_self_next</TriggerEventName>
+			</Option>
+			<Option>
+				<Order>1</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale16}Leave her alone. For now.</OptionText>
+				<TriggerEventName>CE_captor_female_sexual_menu</TriggerEventName>
+			</Option>
+		</Options>
+
+		<ReqCustomCode>true</ReqCustomCode>
+		<SexualContent>true</SexualContent>
+		<EscapeChance>10</EscapeChance>
+		<WeightedChanceOfOccurring>20</WeightedChanceOfOccurring>
+		<ReqHeroMinAge>18</ReqHeroMinAge>
+	</CEEvent>
+	<CEEvent>
+		<Name>CE_captor_female_sexual_menu_three_next</Name>
+		<Text>{=DefaultCaptorRequiredEventsFemale17}{CAPTIVE_NAME} frantically pleads for mercy as you announce her fate. Your troops cheer enthusiastically, dragging her to an empty storage tent as she struggles frantically to escape. They push her onto a mattress and she realizes her fate is sealed.</Text>
+		<BackgroundName>de_captive_1</BackgroundName>
+		<MultipleRestrictedListOfFlags>
+			<RestrictedListOfFlags>Captor</RestrictedListOfFlags>
+			<RestrictedListOfFlags>Overwritable</RestrictedListOfFlags>
+			<RestrictedListOfFlags>CanOnlyBeTriggeredByOtherEvent</RestrictedListOfFlags>
+		</MultipleRestrictedListOfFlags>
+		<Options>
+			<Option>
+				<Order>0</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale18}She finds no mercy here.</OptionText>
+				<TriggerEventName>CE_captor_female_sexual_menu_three_next_2</TriggerEventName>
+			</Option>
+		</Options>
+
+		<ReqCustomCode>true</ReqCustomCode>
+		<SexualContent>true</SexualContent>
+		<PregnancyRiskModifier>30</PregnancyRiskModifier>
+		<EscapeChance>10</EscapeChance>
+		<WeightedChanceOfOccurring>20</WeightedChanceOfOccurring>
+		<ReqHeroMinAge>18</ReqHeroMinAge>
+	</CEEvent>
+	<CEEvent>
+		<Name>CE_captor_female_sexual_menu_three_next_2</Name>
+		<Text>{=DefaultCaptorRequiredEventsFemale19}{CAPTIVE_NAME}'s ordeal goes on for hours, and by the time it's over she has lost all will to resist. She lies spent and exhausted on the mattress, her body twitching with aftershocks as the assault continues in her dreams.</Text>
+		<BackgroundName>de_captive_1</BackgroundName>
+		<MultipleRestrictedListOfFlags>
+			<RestrictedListOfFlags>Captor</RestrictedListOfFlags>
+			<RestrictedListOfFlags>Overwritable</RestrictedListOfFlags>
+			<RestrictedListOfFlags>CanOnlyBeTriggeredByOtherEvent</RestrictedListOfFlags>
+		</MultipleRestrictedListOfFlags>
+		<Options>
+			<Option>
+				<Order>0</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>ChangeMorale</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>ImpregnationRisk</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale20}A good way to raise morale.</OptionText>
+				<MoraleTotal>5</MoraleTotal>
+				<TriggerEventName>CE_captor_female_sexual_menu</TriggerEventName>
+			</Option>
+		</Options>
+
+		<ReqCustomCode>true</ReqCustomCode>
+		<SexualContent>true</SexualContent>
+		<PregnancyRiskModifier>30</PregnancyRiskModifier>
+		<EscapeChance>10</EscapeChance>
+		<WeightedChanceOfOccurring>20</WeightedChanceOfOccurring>
+		<ReqHeroMinAge>18</ReqHeroMinAge>
+	</CEEvent>
+	<CEEvent>
+		<Name>CE_captor_female_sexual_menu_three_self_next</Name>
+		<Text>{=DefaultCaptorRequiredEventsFemale21}You decide to try a gentler approach with {CAPTIVE_NAME}. Leading her to your tent, you remove her clothing and she shivers at your touch. You kiss her gently, exploring her body with your hands as she slowly begins to relax under your tender caress.</Text>
+		<BackgroundName>de_captive_10</BackgroundName>
+		<MultipleRestrictedListOfFlags>
+			<RestrictedListOfFlags>Captor</RestrictedListOfFlags>
+			<RestrictedListOfFlags>Overwritable</RestrictedListOfFlags>
+			<RestrictedListOfFlags>CanOnlyBeTriggeredByOtherEvent</RestrictedListOfFlags>
+		</MultipleRestrictedListOfFlags>
+		<Options>
+			<Option>
+				<Order>0</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale22}Take your pleasure with her.</OptionText>
+				<TriggerEventName>CE_captor_female_sexual_menu_three_self_next_2</TriggerEventName>
+				<PregnancyRiskModifier>100</PregnancyRiskModifier>
+			</Option>
+		</Options>
+
+		<ReqCustomCode>true</ReqCustomCode>
+		<SexualContent>true</SexualContent>
+		<PregnancyRiskModifier>30</PregnancyRiskModifier>
+		<EscapeChance>10</EscapeChance>
+		<WeightedChanceOfOccurring>20</WeightedChanceOfOccurring>
+		<ReqHeroMinAge>18</ReqHeroMinAge>
+	</CEEvent>
+	<CEEvent>
+		<Name>CE_captor_female_sexual_menu_three_self_next_2</Name>
+		<Text>{=DefaultCaptorRequiredEventsFemale23}You spend the night entwined with {CAPTIVE_NAME}, exploring each other's bodies with growing passion. By the time dawn breaks, you are both left breathless and satisfied. She looks at you with a complicated expression - still a captive, but perhaps not entirely unhappy with how the night turned out.</Text>
+		<BackgroundName>de_captive_13</BackgroundName>
+		<MultipleRestrictedListOfFlags>
+			<RestrictedListOfFlags>Captor</RestrictedListOfFlags>
+			<RestrictedListOfFlags>Overwritable</RestrictedListOfFlags>
+			<RestrictedListOfFlags>CanOnlyBeTriggeredByOtherEvent</RestrictedListOfFlags>
+		</MultipleRestrictedListOfFlags>
+		<Options>
+			<Option>
+				<Order>0</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale24}That was satisfying...</OptionText>
+				<TriggerEventName>CE_captor_female_sexual_menu</TriggerEventName>
+				<PregnancyRiskModifier>100</PregnancyRiskModifier>
+			</Option>
+		</Options>
+
+		<ReqCustomCode>true</ReqCustomCode>
+		<SexualContent>true</SexualContent>
+		<PregnancyRiskModifier>30</PregnancyRiskModifier>
+		<EscapeChance>10</EscapeChance>
+		<WeightedChanceOfOccurring>20</WeightedChanceOfOccurring>
+		<ReqHeroMinAge>18</ReqHeroMinAge>
+	</CEEvent>
+	<!-- Male Menu Dialogue (female captor, male captive) -->
+	<CEEvent>
+		<Name>CE_captor_female_sexual_menu_m</Name>
+		<Text>{=DefaultCaptorRequiredEventsFemale25}{CAPTIVE_NAME} kneels bound before you, wondering what fate you have in store. He looks up at you with a mixture of fear and curiosity in his eyes.</Text>
+		<BackgroundName>default_male</BackgroundName>
+		<MultipleRestrictedListOfFlags>
+			<RestrictedListOfFlags>Captor</RestrictedListOfFlags>
+			<RestrictedListOfFlags>Overwritable</RestrictedListOfFlags>
+			<RestrictedListOfFlags>CanOnlyBeTriggeredByOtherEvent</RestrictedListOfFlags>
+			<RestrictedListOfFlags>HeroGenderIsMale</RestrictedListOfFlags>
+			<RestrictedListOfFlags>CaptorGenderIsFemale</RestrictedListOfFlags>
+		</MultipleRestrictedListOfFlags>
+		<Options>
+			<Option>
+				<Order>0</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale26}Clothe him in rags.</OptionText>
+				<TriggerEventName>CE_captor_female_sexual_strip_m</TriggerEventName>
+			</Option>
+			<Option>
+				<Order>1</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale27}Leave him alone.</OptionText>
+			</Option>
+		</Options>
+
+		<ReqCustomCode>true</ReqCustomCode>
+		<SexualContent>true</SexualContent>
+		<EscapeChance>10</EscapeChance>
+		<WeightedChanceOfOccurring>20</WeightedChanceOfOccurring>
+		<ReqHeroMinAge>18</ReqHeroMinAge>
+	</CEEvent>
+	<CEEvent>
+		<Name>CE_captor_female_sexual_strip_m</Name>
+		<Text>{=DefaultCaptorRequiredEventsFemale28}You order {CAPTIVE_NAME} to strip before you. He reluctantly complies, standing naked before you as you briefly take in the sight of his form before handing him a collection of ill-fitting rags with which to clothe himself.</Text>
+		<BackgroundName>default_male</BackgroundName>
+		<MultipleRestrictedListOfFlags>
+			<RestrictedListOfFlags>Captor</RestrictedListOfFlags>
+			<RestrictedListOfFlags>Overwritable</RestrictedListOfFlags>
+			<RestrictedListOfFlags>CanOnlyBeTriggeredByOtherEvent</RestrictedListOfFlags>
+		</MultipleRestrictedListOfFlags>
+		<Options>
+			<Option>
+				<Order>0</Order>
+				<MultipleRestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Strip</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>ChangeRelation</RestrictedListOfConsequences>
+					<RestrictedListOfConsequences>Continue</RestrictedListOfConsequences>
+				</MultipleRestrictedListOfConsequences>
+				<OptionText>{=DefaultCaptorRequiredEventsFemale7}What else do you have in store?</OptionText>
+				<RelationTotal>-10</RelationTotal>
+				<TriggerEventName>CE_captor_female_sexual_menu_m</TriggerEventName>
+			</Option>
+		</Options>
+
+		<ReqCustomCode>true</ReqCustomCode>
+		<SexualContent>true</SexualContent>
+		<EscapeChance>10</EscapeChance>
+		<WeightedChanceOfOccurring>20</WeightedChanceOfOccurring>
+		<ReqHeroMinAge>18</ReqHeroMinAge>
+	</CEEvent>
+</CEEvents>

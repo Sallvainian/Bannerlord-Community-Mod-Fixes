@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" noNamespaceSchemaLocation="http://www.w3.org/2001/XMLSchema" type="string">
+  <tags>
+    <tag language="English" />
+  </tags>
+  <strings>
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale1" text="You fight valiantly, but as the battle concludes you find yourself surrounded. You do your best to hold your enemies at bay, but as they close in one of them knocks your weapon to the ground, and another grabs your arms, shackling them behind you." />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale2" text="What will happen to you now?" />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale3" text="Your enemies take your weapons and armor as you surrender. Their leader briefly inspects your restraints, nodding approvingly as you are rounded up with the rest of the captives." />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale4" text="What will happen to you now?" />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale5" text="Your attempt to infiltrate the castle fails spectacularly, and you are quickly surrounded by guards. They take your weapons, dragging you to the dungeons where they throw you into a cell, commenting that their leader will be by shortly to interrogate you." />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale6" text="Or more likely gloat..." />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale7" text="You are stripped of your clothing and weapons, left exposed and vulnerable in front of the camp. Your captors bind your arms and legs, leaving you with nothing but shame as they secure you to a cart." />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale8" text="There's no dignity in this." />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale9" text="You are stripped of your clothing and weapons, left exposed and vulnerable in the town square. The crowd's stares burn into you as your captors bind your arms and lead you away." />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale10" text="You are stripped of your clothing and weapons, left exposed and vulnerable in the village center. The villagers stare as your captors bind your arms and lead you away." />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale11" text="{?ISONSEA}You're spotted as you attempt to escape, and a group of your captors shove you to the deck of the ship, binding your wrists with ropes to prevent any further resistance. Seeing you so helpless, they decide to teach you a harsh lesson for trying to escape, beating you soundly until you can barely move before throwing you back in your cell.{?}You're spotted as you attempt to escape, and a group of your captors shove you to the ground, binding your wrists with ropes to prevent any further resistance. Seeing you so helpless, they decide to teach you a harsh lesson for trying to escape, beating you soundly until you can barely move before throwing you back in your cell.{/?}" />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale12" text="Maybe that wasn't a great idea..." />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale13" text="{?ISONSEA}You're almost spotted by a group of unusually wary guards as you slip over the side of the ship, but manage to give them the slip by throwing a rock in the other direction as you scurry away. You find a raft and breathe a well-earned sigh of relief when you're sure you've escaped.{?}You're almost spotted by a group of unusually wary guards as you escape, but manage to give them the slip by throwing a rock in the other direction as you scurry away. You don't allow yourself to relax until you're quite a ways from them, but the feeling of relief when you're finally sure you're free is overwhelming and very, very welcome.{/?}" />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale14" text="Continue your journey." />
+    <string id="DefaultCaptiveRequiredNSFWEventsFemale15" text="You are stripped of your clothing and weapons aboard the ship, left exposed and vulnerable on the deck. The crew's gazes make you feel small as your captors bind your arms and secure you to the mast." />
+  </strings>
+</base>

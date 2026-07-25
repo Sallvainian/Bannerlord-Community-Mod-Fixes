@@ -89,5 +89,11 @@ check unless the user explicitly authorizes that exact action.
   - `captivity-events-1.4.7-v*`
 - Before releasing a mod, keep its manifest version, `CHANGELOG.md`, README
   version, archive name, and release tag consistent.
+- A release ships the project's tracked `Module/` directory. Copy the fresh
+  build into `Module/bin/Win64_Shipping_Client/` and commit it as part of the
+  release change; the workflow fails when that DLL's assembly version does not
+  match the release version.
+- Treat `Module/` as release payload rather than working space. Change it only
+  when preparing a release, and keep it to one module root per project.
 - Preserve dependency and original-author links in the root README and release
   notes.

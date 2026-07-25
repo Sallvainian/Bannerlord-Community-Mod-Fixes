@@ -74,3 +74,16 @@ CodexSessionBackup/
 GitHubAuth/
 .artwork-sources/
 *.bmlist
+
+# Tracked release payloads
+#
+# Every `mods/<project>/Module/` tree is the exact content of that project's
+# published release archive, including compiled DLLs and generated game
+# resources that the rules above would otherwise exclude. The release workflow
+# packages these directories, so they must stay tracked. These negations are
+# last because the final matching pattern wins, and they re-include the
+# intermediate directories as well as the files, because Git does not descend
+# into an excluded directory.
+!mods/*/Module/
+!mods/*/Module/**/
+!mods/*/Module/**

@@ -1,0 +1,40 @@
+name: Validate release payloads
+
+on:
+  pull_request:
+    paths:
+      - 'mods/*/Module/**'
+      - 'scripts/Prepare-GitHubReleaseAsset.ps1'
+      - '.github/workflows/validate-release-payloads.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-payloads-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Package ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - bk-diplomacy
+          - better-troop-hud
+          - relentless-smith-bk-redux
+          - captivity-events-1.4.7
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      # No -Version, so the script packages whatever the tracked module DLL
+      # reports. A release run passes the tag's version and additionally
+      # verifies the payload was rebuilt for it.
+      - name: Build the release archive from the tracked payload
+        shell: pwsh
+        run: ./scripts/Prepare-GitHubReleaseAsset.ps1 -Target '${{ matrix.target }}'

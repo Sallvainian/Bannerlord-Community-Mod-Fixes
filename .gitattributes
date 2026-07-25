@@ -21,3 +21,9 @@
 *.zip binary
 *.7z binary
 *.rar binary
+*.ogg binary
+*.ivf binary
+
+# Tracked release payloads ship byte-for-byte. Never convert line endings there,
+# or a committed module would stop matching the archive that was published.
+mods/*/Module/** -text

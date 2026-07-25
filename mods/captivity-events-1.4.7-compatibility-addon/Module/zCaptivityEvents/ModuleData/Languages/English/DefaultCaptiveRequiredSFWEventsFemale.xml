@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" noNamespaceSchemaLocation="http://www.w3.org/2001/XMLSchema" type="string">
+  <tags>
+    <tag language="English" />
+  </tags>
+  <strings>
+    <string id="DefaultCaptiveRequiredSFWEventsFemale1" text="You fight valiantly, but as the battle concludes you find yourself surrounded. You do your best to hold your enemies at bay, but as they close in one of them knocks your weapon to the ground, and another grabs your arms, shackling them behind you." />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale2" text="Continue..." />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale3" text="Your enemies take your weapons and armor as you surrender. Their leader briefly inspects your restraints, nodding approvingly as you are rounded up with the rest of the captives." />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale4" text="Bide your time." />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale5" text="Your attempt to infiltrate the castle fails spectacularly, and you are quickly surrounded by guards. They take your weapons, dragging you to the dungeons where they throw you into a cell, commenting that their leader will be by shortly to interrogate you." />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale6" text="Or more likely gloat..." />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale7" text="Your enemies take your armor and weapons, leaving you with only a ragged robe to cover yourself with. They bind your arms and legs, cautiously shackling you to one of their carts." />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale8" text="Bide your time..." />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale9" text="The townsfolk take your armor and weapons, leaving you with only a ragged robe to cover yourself with. They bind your arms and legs, cautiously leading you to a holding cell." />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale10" text="The villagers take your armor and weapons, leaving you with only a ragged robe to cover yourself with. They bind your arms and legs, cautiously leading you to a holding cell." />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale11" text="You're spotted as you attempt to escape, and the guards stop you on the deck of the ship, binding your wrists with ropes to prevent any further resistance. They decide to take your punishment into their own hands, punching and kicking you while you're down.{?}You're spotted as you attempt to escape, and a group of your captors shove you to the ground, binding your wrists with ropes to prevent any further resistance. They decide to take your punishment into their own hands, punching and kicking you while you're down.{/?}" />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale12" text="Maybe that wasn't a great idea..." />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale13" text="{?ISONSEA}You're almost spotted by a group of unusually wary guards as you slip over the side of the ship, but manage to give them the slip by throwing a rock in the other direction as you scurry away. You find a raft and breathe a well-earned sigh of relief when you're sure you've escaped.{?}You're almost spotted by a group of unusually wary guards as you leave camp, but manage to give them the slip by throwing a rock in the other direction as you scurry away. You breathe a well-earned sigh of relief when you're sure you've escaped.{/?}" />
+    <string id="DefaultCaptiveRequiredSFWEventsFemale15" text="The sailors take your armor and weapons aboard the ship, leaving you with only a ragged robe to cover yourself with. They bind your arms and legs, cautiously securing you above deck." />
+  </strings>
+</base>
