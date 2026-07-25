@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.0.3
+
+- Stops Captivity Events from permanently destroying a registered object's
+  identity. It stamps `CECustomStringId_<scene>` onto a live
+  `CharacterObject.StringId` to mark an active custom dialogue scene, then
+  assigns `""` when the scene closes and never restores the original.
+  `MBObjectManager` still keys its registration dictionary on the original
+  value, so the object and the manager disagree from that point on, including
+  across a save. The guard records the identity when the stamp is applied and
+  restores it in place of the blank assignment.
+- Repairs Captivity Events' inert `EngineTexture` release guard. It looked for a
+  non-public *field* named `Texture`, but `EngineTexture.Texture` is a public
+  auto-property, so the lookup always returned `null` and the guard never ran.
+  `ITexture.Release()` calls `Texture.ReleaseImmediately()` and then nulls
+  `Texture`, so a second release throws. The replacement reads the public
+  property and skips an already-released texture.
+- Both guards verify their target contract against the live Harmony table before
+  patching and leave Captivity Events unchanged when a contract does not match.
+
 ## 1.0.2
 
 - Re-checks the live Harmony patch table during campaign initialization before
