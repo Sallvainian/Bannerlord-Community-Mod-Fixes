@@ -1,0 +1,95 @@
+[color=#D4D4D8][b][size=5]CAPTIVITY EVENTS (UPDATED 1.4.7)[/size][/b][/color]
+
+[color=#D4D4D8]This is an updated Captivity Events framework for Mount & Blade II: Bannerlord 1.4.7. The Bannerlord 1.4.7 compatibility and safety fixes are integrated directly into the main zCaptivityEvents module; there is no separate safety-fix module to install.[/color]
+
+[color=#D4D4D8][b][size=4]IMPORTANT: DEFAULT EVENTS IS REQUIRED[/size][/b][/color]
+
+[color=#D4D4D8]Captivity Events is the framework and event loader. The separate Default Captivity Events content pack supplies the normal playable event library. Install and enable both zCaptivityEvents and zCEDefaults.[/color]
+
+[color=#D4D4D8]The Default Events pack is not included in this download. Obtain it from the original project's download page:[/color]
+
+[url=https://www.loverslab.com/files/file/12674-bannerlord-mod-captivity-events/][color=#D4D4D8]Default Captivity Events v1.3.11.1311[/color][/url]
+
+[color=#D4D4D8][b][size=4]WHAT THE UPDATE FIXES[/size][/b][/color]
+
+[list]
+[*][color=#D4D4D8]Replaces destructive CharacterObject Culture, UpgradeTargets, and FirstBattleEquipment fallbacks with non-mutating recovery behavior and diagnostics.[/color][/*]
+[*][color=#D4D4D8]Removes re-applied original postfixes and verifies that exactly one safety postfix remains on each protected CharacterObject getter.[/color][/*]
+[*][color=#D4D4D8]Restores registered CharacterObject identities after Captivity Events temporarily stamps a custom dialogue-scene ID, preventing the object and MBObjectManager registration table from permanently disagreeing.[/color][/*]
+[*][color=#D4D4D8]Prevents an already-released EngineTexture from being released a second time.[/color][/*]
+[*][color=#D4D4D8]Replaces every-mission-tick image-atlas reload behavior with restoration only when the relevant mission UI categories transition into the loaded state.[/color][/*]
+[*][color=#D4D4D8]Checks the exact live Bannerlord and Harmony contracts before installing each replacement and leaves the original behavior intact when a target does not match.[/color][/*]
+[/list]
+
+[color=#D4D4D8][b][size=4]INTEGRATED SAFETY LAYER[/size][/b][/color]
+
+[color=#D4D4D8]This download contains one updated zCaptivityEvents framework folder with the safety layer built in. Do not install the old standalone CaptivityEvents.147Fix module alongside it; that would load the safety layer twice.[/color]
+
+[color=#D4D4D8]Default Captivity Events is a separate upstream content module, not a second compatibility or safety-fix module.[/color]
+
+[color=#D4D4D8][b][size=4]REQUIREMENTS[/size][/b][/color]
+
+[list]
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006][color=#D4D4D8]Bannerlord Harmony 2.4.2[/color][/url][/*]
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612][color=#D4D4D8]Mod Configuration Menu 5.11.4 or newer (required, including its own dependencies)[/color][/url][/*]
+[*][url=https://www.loverslab.com/files/file/12674-bannerlord-mod-captivity-events/][color=#D4D4D8]Default Captivity Events 1.3.11.1311 (required event content)[/color][/url][/*]
+[/list]
+
+[color=#D4D4D8]zCEDefaults declares zCaptivityEvents as its dependency so Bannerlord loads the framework first. The reverse dependency must not be added to zCaptivityEvents because that would create a circular dependency.[/color]
+
+[color=#D4D4D8][b][size=4]INSTALLATION[/size][/b][/color]
+
+[list=1]
+[*][color=#D4D4D8]Back up your save.[/color][/*]
+[*][color=#D4D4D8]Remove the old zCaptivityEvents folder from Bannerlord/Modules so stale files are not retained.[/color][/*]
+[*][color=#D4D4D8]Extract this archive into Bannerlord/Modules.[/color][/*]
+[*][color=#D4D4D8]Confirm the resulting path is Modules/zCaptivityEvents/SubModule.xml.[/color][/*]
+[*][color=#D4D4D8]Download and extract Default Captivity Events so Modules/zCEDefaults/SubModule.xml also exists.[/color][/*]
+[*][color=#D4D4D8]Enable Captivity Events (Updated 1.4.7) and Default Captivity Events.[/color][/*]
+[/list]
+
+[color=#D4D4D8][b][size=4]LOAD ORDER[/size][/b][/color]
+
+[list=1]
+[*][color=#D4D4D8]Bannerlord.Harmony, ButterLib, UIExtenderEx, and Mod Configuration Menu[/color][/*]
+[*][color=#D4D4D8]Native Bannerlord modules[/color][/*]
+[*][color=#D4D4D8]Captivity Events (Updated 1.4.7) - zCaptivityEvents[/color][/*]
+[*][color=#D4D4D8]Default Captivity Events - zCEDefaults[/color][/*]
+[/list]
+
+[color=#D4D4D8][b][size=4]SUPPORTED VERSIONS[/size][/b][/color]
+
+[list]
+[*][color=#D4D4D8]Mount & Blade II: Bannerlord 1.4.7[/color][/*]
+[*][color=#D4D4D8]Captivity Events framework baseline 1.4.5.1400[/color][/*]
+[*][color=#D4D4D8]Default Captivity Events 1.3.11.1311[/color][/*]
+[*][color=#D4D4D8]Nexus release 1.0.3[/color][/*]
+[*][color=#D4D4D8]Internal Bannerlord module version 1.4.7.2[/color][/*]
+[*][color=#D4D4D8]Integrated safety-layer DLL 1.0.3[/color][/*]
+[/list]
+
+[color=#D4D4D8][b][size=4]CHANGELOG - 1.0.3[/size][/b][/color]
+
+[list]
+[*][color=#D4D4D8]Restores a registered CharacterObject's original StringId after Captivity Events closes a custom dialogue scene, preventing permanent registration corruption.[/color][/*]
+[*][color=#D4D4D8]Repairs the EngineTexture release guard so it reads the actual public Texture property and skips an already-released texture.[/color][/*]
+[*][color=#D4D4D8]Adds exact live-contract and Harmony-table verification for both new guards.[/color][/*]
+[/list]
+
+[color=#D4D4D8][b][size=4]IMPORTANT SAVE NOTE[/size][/b][/color]
+
+[color=#D4D4D8]Captivity Events stores campaign data. Removing the complete framework from an active campaign may cause problems. Make a save backup before installing, updating, reverting, or removing it.[/color]
+
+[color=#D4D4D8][b][size=4]CREDITS[/size][/b][/color]
+
+[list]
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/1226][color=#D4D4D8]Original Captivity Events created by BadListener and uploaded by TheBadListener[/color][/url][/*]
+[*][color=#D4D4D8]Default Captivity Events and its contributors remain part of the original project and are downloaded separately.[/color][/*]
+[*][color=#D4D4D8]Bannerlord 1.4.7 compatibility update maintained by Sallvainian.[/color][/*]
+[/list]
+
+[color=#D4D4D8][b][size=4]SOURCE AND LICENSE[/size][/b][/color]
+
+[url=https://github.com/Sallvainian/Bannerlord-Community-Mod-Fixes/tree/main/mods/captivity-events-1.4.7-compatibility-addon][color=#D4D4D8]Bannerlord Community Mod Fixes - Captivity Events compatibility source[/color][/url]
+
+[color=#D4D4D8]The independently written safety-layer source is released under the MIT License. Captivity Events, Default Captivity Events, their binaries, event definitions, and assets remain under their original authors' terms.[/color]
