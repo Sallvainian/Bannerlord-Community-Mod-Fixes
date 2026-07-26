@@ -82,9 +82,11 @@ $metadata = switch ($Target) {
             Dependencies = @(
                 '[Bannerlord.Harmony](https://www.nexusmods.com/mountandblade2bannerlord/mods/2006) `v2.4.2`'
                 '[Mod Configuration Menu](https://www.nexusmods.com/mountandblade2bannerlord/mods/612) `v5.11.4+` (required)'
+                '[Default Captivity Events](https://www.loverslab.com/files/file/12674-bannerlord-mod-captivity-events/) `v1.3.11.1311` (required event content)'
             )
             DependencyNotes = @(
                 'Mod Configuration Menu is intentionally required to preserve the original mod configuration experience.'
+                'Captivity Events is the framework and event loader. Install and enable the separate `zCEDefaults` module after `zCaptivityEvents` to provide the normal default event library. `zCEDefaults` declares the framework dependency in this direction so Bannerlord can sort the two modules without a circular dependency.'
             )
             Upstreams = @(
                 '[Original Captivity Events by BadListener, uploaded by TheBadListener](https://www.nexusmods.com/mountandblade2bannerlord/mods/1226)'

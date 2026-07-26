@@ -3,13 +3,14 @@
 Source for the compatibility and safety layer embedded in the consolidated
 Captivity Events `v1.4.7.2` release for Mount & Blade II: Bannerlord `v1.4.7`.
 
-End users install one `zCaptivityEvents` module from the release ZIP. They do
-not install or enable a separate `CaptivityEvents.147Fix` module. The standalone
-manifest in this source directory exists only for development and testing.
+End users install one `zCaptivityEvents` framework module from the release ZIP.
+They do not install or enable a separate `CaptivityEvents.147Fix` module. The
+standalone manifest in this source directory exists only for development and
+testing.
 
-The repository does not duplicate Captivity Events' events, images, or
-binaries. Those upstream files remain under their original terms and are
-included only in the consolidated release package.
+The tracked release payload contains the upstream Captivity Events framework
+files under their original terms. It does not include the separate Default
+Captivity Events content pack.
 
 ## What it changes
 
@@ -33,13 +34,20 @@ each getter if a replacement cannot be installed safely.
 ## Installation
 
 Extract the consolidated release into Bannerlord's `Modules` directory and
-enable the single `zCaptivityEvents` module. Do not install this source tree
+enable the `zCaptivityEvents` framework module. Do not install this source tree
 directly and do not combine the consolidated release with the old standalone
 safety-fix ZIP.
 
 Bannerlord.Harmony `v2.4.2` and Mod Configuration Menu `v5.11.4` or newer are
 required. The MCM dependency is intentionally retained to provide the original
 mod's configuration experience.
+
+[Default Captivity Events](https://www.loverslab.com/files/file/12674-bannerlord-mod-captivity-events/)
+`v1.3.11.1311` is also required for the normal event library. Install its
+separate `zCEDefaults` folder and enable it after `zCaptivityEvents`. The
+`zCEDefaults` manifest depends on `zCaptivityEvents`, which gives Bannerlord the
+correct load order; adding the reverse dependency to the framework would create
+a cycle.
 
 ## Building
 
