@@ -37,9 +37,9 @@ code. It does not extend to upstream binaries or assets sitting beside it in
 
 The repository references Bannerlord, TaleWorlds assemblies, Harmony, Banner
 Kings Redux, Diplomacy Fork, Relentless Smith Concise, Captivity Events,
-ButterLib, UIExtenderEx, and Mod Configuration Menu as external dependencies.
-Their licenses and distribution terms remain their authors' terms. A dependency
-reference is not a license to redistribute it.
+Default Captivity Events, ButterLib, UIExtenderEx, and Mod Configuration Menu
+as external dependencies. Their licenses and distribution terms remain their
+authors' terms. A dependency reference is not a license to redistribute it.
 
 Mount & Blade, Bannerlord, and related names and assets belong to TaleWorlds
 Entertainment. Other project names belong to their respective owners. This
